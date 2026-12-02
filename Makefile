@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -std=c99
 TARGET = main.exe
-SRCS = main.c doubleLinkedList.c
+SRCS = doubleLinkedList.c
 OBJS = $(SRCS:.c=.o)
 
 .PHONY: all clean debug

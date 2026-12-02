@@ -1,10 +1,13 @@
 <div align="center">
 
-# 🔗 Double Linked List
+# Double Linked List
 
 **Двусвязный список строк на чистом C**
 
 ![Language](https://img.shields.io/badge/language-C-00599C?style=flat-square&logo=c&logoColor=white)
+![Standard](https://img.shields.io/badge/standard-C99-blue?style=flat-square)
+![Build](https://img.shields.io/badge/build-Makefile-informational?style=flat-square)
+![Type](https://img.shields.io/badge/type-educational-orange?style=flat-square)
 
 </div>
 
@@ -14,7 +17,7 @@
 
 Учебная реализация двусвязного списка, который хранит строки (`char *`). Без сторонних библиотек, только стандартная библиотека C.
 
-
+Проект сделан, чтобы разобраться, как устроены списки «под капотом»: как работают указатели `prev` / `next`, как аккуратно обрабатывать краевые случаи (пустой список, один элемент, голова и хвост) и как управлять динамической памятью.
 
 ## Возможности
 
@@ -23,14 +26,15 @@
 - Удаление с начала и с конца — `O(1)`
 - Вставка, удаление, чтение и замена по индексу — `O(n)`
 - Получение размера списка — `O(1)`
-- Красивый вывод содержимого в консоль
+- Вывод содержимого в консоль
 
 ## Структура репозитория
 
 ```
 .
 ├── doubleLinkedList.h   # типы данных и объявления функций
-├── doubleLinkedList.c   # реализация
+├── doubleLinkedList.c   # реализация списка
+├── Makefile             # сборка проекта
 └── README.md
 ```
 
@@ -51,7 +55,7 @@ typedef struct List {
 ```
 
 ```
-NULL ◄── [ head ] ⇄ [ ... ] ⇄ [ tail ] ──► NULL
+NULL <── [ head ] <-> [ ... ] <-> [ tail ] ──> NULL
 ```
 
 ## API
@@ -72,9 +76,26 @@ NULL ◄── [ head ] ⇄ [ ... ] ⇄ [ tail ] ──► NULL
 
 Функции, которые могут завершиться неудачей, возвращают `bool` (`false` — ошибка: `NULL`-список, выход за границы, нехватка памяти). `list_get` в случае ошибки возвращает `NULL`.
 
-## Быстрый старт
+## Сборка и запуск
 
-Создай `main.c` рядом с файлами списка:
+Нужны компилятор `gcc` и `make` (например, через MinGW или MSYS2). Makefile рассчитан на Windows: результат сборки называется `main.exe`, а очистка использует команду `del`.
+
+| Команда | Что делает |
+|---|---|
+| `make` | Собирает проект и создаёт `main.exe` |
+| `make debug` | Пересобирает проект с отладочной информацией (`-g`) и санитайзерами `address` и `undefined` |
+| `make clean` | Удаляет объектные файлы и `main.exe` |
+
+Флаги компиляции: `-Wall -Wextra -Werror -std=c99`. Любое предупреждение компилятора считается ошибкой, так что код должен собираться чисто.
+
+Запуск:
+
+```bash
+make
+main.exe
+```
+
+## Пример использования
 
 ```c
 #include "doubleLinkedList.h"
@@ -99,14 +120,7 @@ int main(void)
 }
 ```
 
-## Сборка и запуск:
-
-```bash
-gcc -std=c11 -Wall -Wextra main.c doubleLinkedList.c -o demo
-./demo
-```
-
-Пример вывода первого `list_print_info`:
+Вывод первого `list_print_info`:
 
 ```
 -------------------
@@ -129,8 +143,10 @@ Size: 4
 - [ ] Добавить include guards в заголовочный файл
 - [ ] Ускорить доступ по индексу: идти с головы или с хвоста, в зависимости от того, что ближе
 - [ ] Использовать `const char *` для входных строк
+- [ ] Написать тесты
+
+---
 
 <div align="center">
-
 
 </div>
