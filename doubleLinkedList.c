@@ -24,9 +24,25 @@ bool list_push_front(List *list, char *value)
     Node *new_node = malloc(sizeof *new_node);
 
     if (new_node == NULL) {
+        return false;
+    }
+
+    size_t len = strlen(value) + 1;          // +1 для завершающего нуля '\0'
+    char *copy = malloc(len);                // Выделяем память под копию
+
+    if (copy == NULL) {                      // Проверка на случай, если памяти нет
         free(new_node);
         return false;
     }
+
+    memcpy(copy, value, len);
+
+    if (copy == NULL) {
+        free(new_node);
+        return false;
+    }
+
+    new_node->data = copy;
 
     if (list->size == 0) {
         list->head = new_node;
@@ -39,7 +55,6 @@ bool list_push_front(List *list, char *value)
     }
 
     new_node->prev = NULL;
-    new_node->data = value;
 
     list->size += 1;
 
@@ -55,7 +70,6 @@ bool list_push_back(List *list, char *value)
     Node *new_node = malloc(sizeof *new_node);
 
     if (new_node == NULL) {
-        free(new_node);
         return false;
     }
 
@@ -74,7 +88,22 @@ bool list_push_back(List *list, char *value)
         list->tail = new_node;
     }
 
-    new_node->data = value;
+    size_t len = strlen(value) + 1;          // +1 для завершающего нуля '\0'
+    char *copy = malloc(len);                // Выделяем память под копию
+
+    if (copy == NULL) {                      // Проверка на случай, если памяти нет
+        free(new_node);
+        return false;
+    }
+
+    memcpy(copy, value, len);
+
+    if (copy == NULL) {
+        free(new_node);
+        return false;
+    }
+
+    new_node->data = copy;
 
     list->size += 1;
 
