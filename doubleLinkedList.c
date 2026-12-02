@@ -168,19 +168,19 @@ bool list_pop_back(List *list)
     return true;
 }
 
-bool list_insert(List *list, size_t insert_idx, char *value)
+bool list_insert(List *list, size_t idx, char *value)
 {
     if (list == NULL) {
         return false;
     }
 
-    if (insert_idx == 0) {
+    if (idx == 0) {
         return list_push_front(list, value);
     }
-    else if (insert_idx == list->size) {
+    else if (idx == list->size) {
         return list_push_back(list, value);
     }
-    else if (insert_idx > list->size) {
+    else if (idx > list->size) {
         return false;
     }
 
@@ -188,7 +188,7 @@ bool list_insert(List *list, size_t insert_idx, char *value)
         return false;
     }
 
-    if (insert_idx > list->size) {
+    if (idx > list->size) {
         return false;
     }
 
@@ -200,7 +200,7 @@ bool list_insert(List *list, size_t insert_idx, char *value)
 
     Node *current_node = list->head;
 
-    for (size_t i = 0; i <= insert_idx - 1; i++) {
+    for (size_t i = 0; i <= idx - 1; i++) {
         current_node = current_node->next;
     }
 

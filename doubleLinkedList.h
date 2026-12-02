@@ -23,7 +23,7 @@ bool list_push_back(List *list, char *value);
 bool list_pop_front(List *list);
 bool list_pop_back(List *list);
 
-bool list_insert(List *list, size_t insert_idx, char *value);
+bool list_insert(List *list, size_t idx, char *value);
 bool list_remove(List *list, size_t idx);
 
 char *list_get(const List *list, size_t idx);
