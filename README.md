@@ -5,9 +5,6 @@
 **Двусвязный список строк на чистом C**
 
 ![Language](https://img.shields.io/badge/language-C-00599C?style=flat-square&logo=c&logoColor=white)
-![Standard](https://img.shields.io/badge/standard-C99-blue?style=flat-square)
-![Build](https://img.shields.io/badge/build-Makefile-informational?style=flat-square)
-![Type](https://img.shields.io/badge/type-educational-orange?style=flat-square)
 
 </div>
 
@@ -34,6 +31,7 @@
 .
 ├── doubleLinkedList.h   # типы данных и объявления функций
 ├── doubleLinkedList.c   # реализация списка
+├── main.c               # демонстрация работоспособности
 ├── Makefile             # сборка проекта
 └── README.md
 ```
@@ -42,15 +40,13 @@
 
 ```c
 typedef struct Node {
-    char *data;          // строка
-    struct Node *prev;   // предыдущий узел
-    struct Node *next;   // следующий узел
+    char *data;                 // строка
+    struct Node *prev, *next    // предыдущий и следующий узел
 } Node;
 
 typedef struct List {
-    Node *head;          // первый узел
-    Node *tail;          // последний узел
-    size_t size;         // количество элементов
+    Node *head, *tail;          // первый узел и последний узел
+    size_t size;                // количество элементов
 } List;
 ```
 
@@ -86,7 +82,7 @@ NULL <── [ head ] <-> [ ... ] <-> [ tail ] ──> NULL
 | `make debug` | Пересобирает проект с отладочной информацией (`-g`) и санитайзерами `address` и `undefined` |
 | `make clean` | Удаляет объектные файлы и `main.exe` |
 
-Флаги компиляции: `-Wall -Wextra -Werror -std=c99`. Любое предупреждение компилятора считается ошибкой, так что код должен собираться чисто.
+Флаги компиляции: `-Wall -Wextra -Werror -std=c99`
 
 Запуск:
 
@@ -130,20 +126,6 @@ int main(void)
 [3]: !
 Size: 4
 ```
-
-## Известные особенности и TODO
-
-Это учебный проект, поэтому здесь есть что улучшать:
-
-- [ ] Добавить `list_destroy`, чтобы освобождать список целиком
-- [ ] Освобождать строку (`data`) при удалении узла, сейчас память под неё не возвращается
-- [ ] Копировать строку в `list_insert` и `list_set` (как это уже делают `push_*`)
-- [ ] Инициализировать `next` у первого узла в `list_push_front`
-- [ ] Не оставлять список в неконсистентном состоянии при ошибке `malloc` в `list_push_back`
-- [ ] Добавить include guards в заголовочный файл
-- [ ] Ускорить доступ по индексу: идти с головы или с хвоста, в зависимости от того, что ближе
-- [ ] Использовать `const char *` для входных строк
-- [ ] Написать тесты
 
 ---
 

@@ -1,3 +1,6 @@
+#ifndef DOUBLE_LINKED_LIST_H
+#define DOUBLE_LINKED_LIST_H
+
 #include <stdio.h>
 #include <stdbool.h>
 #include <stdlib.h>
@@ -5,13 +8,11 @@
 
 typedef struct Node {
     char *data;
-    struct Node *prev;
-    struct Node *next;
+    struct Node *prev, *next;
 } Node;
 
 typedef struct List {
-    Node *head;
-    Node *tail;
+    Node *head, *tail;
     size_t size;
 } List;
 
@@ -32,3 +33,5 @@ bool list_set(List *list, size_t idx, char *value);
 size_t list_size(const List *list);
 
 void list_print_info(const List *list);
+
+#endif // DOUBLE_LINKED_LIST_H
